@@ -199,6 +199,13 @@
   status = 200
   force = true
 
+# Institutional Audio Briefing (Neural TTS for Capital Academy & Network Feed).
+[[redirects]]
+  from = "/api/audio-briefing"
+  to = "/.netlify/functions/audio-briefing"
+  status = 200
+  force = true
+
 # Public lender discovery; canonical company pages remain /business/:slug.
 [[redirects]]
   from = "/lenders"

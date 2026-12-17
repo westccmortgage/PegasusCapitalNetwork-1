@@ -10,7 +10,8 @@
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/pegasus.css?v=20261216a">
+<link rel="stylesheet" href="/css/pegasus.css?v=20261217b">
+<script>(function(){try{var d=document.documentElement;d.classList.add('peg-reader-page');if(localStorage.getItem('peg_reader_night')==='1')d.classList.add('peg-night');var s=parseFloat(localStorage.getItem('peg_reader_scale')||'1');if(s>=0.9&&s<=1.3)d.style.setProperty('--peg-read-scale',String(s));}catch(e){}})();</script>
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -239,6 +240,7 @@ body{background:#eef2f7!important}
       <div id="fdNudge"></div>
       <div id="fdComposer"></div>
       <div class="fd-filters" id="fdFilters"></div>
+      <div id="fdReaderBar"></div>
       <div id="fdList" style="display:flex;flex-direction:column;gap:var(--sp-md)"><div class="fd-card"><div class="fd-empty">Loading the network…</div></div></div>
       <button class="btn btn-ghost btn-sm fd-loadmore" id="fdMore" style="display:none">Load more</button>
     </div>
@@ -268,8 +270,14 @@ body{background:#eef2f7!important}
 <script src="/js/pegasus-pages.js"></script>
 <script src="/js/pegasus-invite.js"></script>
 <script src="/js/ai-profile-fill.js?v=20261020c"></script>
+<script src="/js/pegasus-reader.js?v=20261217b"></script>
 <script>
 Pegasus.boot(async function(){
+  if(window.PegReader){
+    PegReader.enableReaderPage();
+    var rb=document.getElementById('fdReaderBar');
+    if(rb) rb.innerHTML=PegReader.toolbarHTML({listen:false,compact:true});
+  }
   Pegasus.mountPublic('Feed');
   document.getElementById('footer').outerHTML = Pegasus.footer();
 
@@ -543,7 +551,14 @@ Pegasus.boot(async function(){
         '<div class="fd-evinfo"><div class="w">'+esc(e.when)+'</div>'+(p.event_location?'<div class="l">'+esc(p.event_location)+'</div>':'')+'</div>'+
         (p.link_url?'<a class="btn btn-pri btn-sm fd-evbtn" href="'+safeUrl(p.link_url)+'" target="_blank" rel="noopener noreferrer nofollow">Register</a>':'')+'</div>';
     }
-    var long=(p.content||'').length>420||((p.content||'').split('\n').length>7);
+    var rawBody=String(p.content||'').trim();
+    var long=rawBody.length>420||(rawBody.split('\n').length>7);
+    var listenHTML='';
+    if(window.PegReader&&type!=='event'&&rawBody.length>=260){
+      var lid='feed-'+String(p.id||'');
+      PegReader.registerSource(lid,{title:p.title||(nm+' — '+(LBL[type]||'Briefing')),text:rawBody});
+      listenHTML=PegReader.listenPillHTML({id:lid,text:rawBody});
+    }
     var canDel=MY_UID&&(p.user_id===MY_UID||IS_ADMIN);
     return '<article class="fd-card" id="post-'+esc(p.id)+'" data-owner="'+esc(p.user_id)+'"><div class="fd-card-b">'+
       '<div class="fd-post-h"><a href="'+href+'" aria-label="'+esc(nm)+'">'+(isCo?avHTML(p.presence_logo,nm,'','co'):avHTML(p.author_avatar,nm,p.author_color,''))+'</a>'+
@@ -551,12 +566,13 @@ Pegasus.boot(async function(){
       (isCo?'<div class="fd-post-by">Posted by <a href="'+profileHref(p)+'">'+esc(p.author_name)+'</a></div>':'')+
       '<div class="fd-post-meta"><span class="fd-type '+esc(type)+'">'+esc(LBL[type]||'Update')+'</span><span>'+esc(ago(p.created_at))+'</span>'+(p.author_location?'<span>· '+esc(p.author_location)+'</span>':'')+'</div></div></div>'+
       (p.title?'<h3 class="fd-post-title">'+esc(p.title)+'</h3>':'')+
-      '<div class="fd-post-txt'+(long?' clamp':'')+'">'+linkify(p.content||'')+'</div>'+(long?'<button class="fd-more" type="button">Show more</button>':'')+
+      '<div class="fd-post-txt peg-readable'+(long?' clamp':'')+'">'+linkify(p.content||'')+'</div>'+(long?'<button class="fd-more" type="button">Show more</button>':'')+
       ev+img+vid+link+
-      '<div class="fd-post-f">'+
+      '<div class="fd-post-f" style="flex-wrap:wrap">'+
       '<button class="fd-act like'+(p.liked_by_me?' liked':'')+'" type="button" data-id="'+esc(p.id)+'"><span class="ic">'+(p.liked_by_me?'♥':'♡')+'</span><span class="n">'+(p.like_count||0)+'</span></button>'+
       '<button class="fd-act cmt" type="button" data-id="'+esc(p.id)+'"><span class="ic">💬</span><span class="n">'+(p.comment_count||0)+'</span></button>'+
       '<button class="fd-act share" type="button" data-id="'+esc(p.id)+'">↗ Share</button>'+
+      listenHTML+
       (canDel?'<button class="fd-act del" type="button" data-id="'+esc(p.id)+'" title="Delete post">✕ Delete</button>':'')+
       '</div><div class="fd-comments" id="cm-'+esc(p.id)+'" hidden></div></div></article>';
   }
@@ -672,7 +688,7 @@ Pegasus.boot(async function(){
   async function loadFeed(reset){
     if(loading) return; loading=true;
     var list=document.getElementById('fdList'), more=document.getElementById('fdMore');
-    if(reset){ list.innerHTML='<div class="fd-card"><div class="fd-empty">Loading the network…</div></div>'; more.style.display='none'; }
+    if(reset){ if(window.PegReader) PegReader.stop(); list.innerHTML='<div class="fd-card"><div class="fd-empty">Loading the network…</div></div>'; more.style.display='none'; }
     var rows=[];
     try{
       var args=permalink?{p_limit:1,p_id:permalink}:{p_limit:PAGE,p_before:before,p_type:filter||null};

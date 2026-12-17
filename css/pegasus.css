@@ -1013,3 +1013,375 @@ body.auth-blue .auth-mark{box-shadow:0 0 0 4px rgba(70,130,210,.10),0 0 26px rgb
 .sessions-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r4);padding:46px 32px;text-align:center}
 .sessions-sub{font-size:14px;color:var(--text2);line-height:1.65;max-width:560px;margin:0 auto 24px}
 @media(max-width:760px){.how-grid{grid-template-columns:1fr}.how-works{padding:14px 20px 20px}.sessions-soon{padding:20px 20px 40px}.sessions-card{padding:34px 22px}.why-intro{margin-top:-12px}}
+
+
+/* ============================================================================
+   INSTITUTIONAL READER BAR, ACADEMY BRIEFING DECK & SCOPED NIGHT MODE
+   Scoped strictly to reader-enabled pages (Capital Academy, Education, RWA
+   Education, Network Feed). Leaves directories, homepage & tools untouched.
+   ============================================================================ */
+:root{--peg-read-scale:1}
+
+.peg-reader-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 14px;border-radius:12px;background:var(--bg1);border:1px solid var(--border);
+  box-shadow:var(--sh-card);margin-bottom:16px;
+}
+.peg-reader-bar--compact{padding:8px 12px;margin-bottom:12px}
+.peg-rb-label{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-family:var(--mono);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.peg-rb-dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+.peg-listen-wrap{display:inline-flex;align-items:center;min-width:0;max-width:100%}
+.peg-rb-btn{
+  display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:7px 13px;
+  font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.2;cursor:pointer;
+  border:1px solid var(--border2);background:var(--bg2);color:var(--text);
+  transition:all var(--dur-fast) ease;white-space:nowrap;
+}
+.peg-rb-btn:hover{border-color:var(--blue);color:var(--blue)}
+.peg-rb-listen{background:var(--blue);border-color:var(--blue);color:#ffffff}
+.peg-rb-listen:hover{background:var(--blue-lt);border-color:var(--blue-lt);color:#ffffff}
+.peg-rb-ic{display:inline-flex;align-items:center;justify-content:center}
+.peg-rb-dur{font-family:var(--mono);font-size:11px;font-weight:400;opacity:.84}
+
+/* Compact Listen pill inside Network Feed post footer */
+.peg-listen-wrap.compact .peg-rb-listen{
+  background:var(--bg2);border:1px solid var(--border);color:var(--text2);
+  padding:5px 10px;font-size:12px;font-weight:500;border-radius:6px;
+}
+.peg-listen-wrap.compact .peg-rb-listen:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-dim)}
+.peg-listen-wrap.compact .peg-rb-dur{opacity:.75;font-size:10.5px}
+
+.peg-rb-player{
+  display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:9px;
+  background:var(--bg2);border:1px solid var(--border2);max-width:100%;
+}
+.peg-rb-player[hidden],.peg-rb-listen[hidden]{display:none!important}
+.peg-rb-pbtn{
+  display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:6px;border:1px solid var(--border2);background:var(--bg1);color:var(--text);
+  cursor:pointer;padding:0;flex:none;transition:all var(--dur-fast) ease;
+}
+.peg-rb-pbtn:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.peg-rb-pbtn:disabled{opacity:.5;cursor:wait}
+.peg-rb-prog{width:110px;height:5px;border-radius:999px;background:var(--bg4);overflow:hidden;flex:none}
+.peg-listen-wrap.compact .peg-rb-prog{width:76px}
+.peg-rb-fill{height:100%;width:0%;background:var(--blue);border-radius:999px;transition:width .18s linear}
+.peg-rb-time{font-family:var(--mono);font-size:11px;color:var(--text2);white-space:nowrap;min-width:42px}
+.peg-rb-spd{
+  border:1px solid var(--border2);background:var(--bg1);color:var(--text2);
+  border-radius:6px;padding:3px 7px;font-family:var(--mono);font-size:11px;font-weight:600;
+  cursor:pointer;transition:all var(--dur-fast) ease;
+}
+.peg-rb-spd:hover{border-color:var(--blue);color:var(--blue)}
+
+.peg-rb-prefs{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.peg-rb-font{
+  display:inline-flex;align-items:center;border:1px solid var(--border2);
+  border-radius:8px;background:var(--bg2);overflow:hidden;
+}
+.peg-rb-fbtn,.peg-rb-fval{
+  border:0;background:transparent;color:var(--text);font-family:var(--sans);
+  font-size:12px;font-weight:600;padding:6px 10px;cursor:pointer;line-height:1.2;
+  transition:background var(--dur-fast) ease,color var(--dur-fast) ease;
+}
+.peg-rb-fval{
+  font-family:var(--mono);font-size:11px;font-weight:500;color:var(--text2);
+  border-left:1px solid var(--border);border-right:1px solid var(--border);min-width:46px;text-align:center;
+}
+.peg-rb-fbtn:hover:not(:disabled),.peg-rb-fval:hover{background:var(--bg3);color:var(--blue)}
+.peg-rb-fbtn:disabled{opacity:.38;cursor:not-allowed}
+.peg-rb-night.on{background:var(--blue-dim);border-color:var(--blue);color:var(--blue-lt)}
+.peg-rb-night-ico{display:inline-flex;align-items:center}
+
+/* Typography scale scoped strictly to .peg-readable */
+.peg-readable{
+  font-size:calc(var(--peg-read-base,15px) * var(--peg-read-scale,1));
+  line-height:1.72;
+}
+.peg-lesson-prose.peg-readable{--peg-read-base:15.25px}
+.peg-lesson-prose p{margin:0 0 16px;color:var(--text);font-size:inherit;line-height:inherit}
+.peg-lesson-prose p:last-child{margin-bottom:0}
+.fd-post-txt.peg-readable{--peg-read-base:14px;font-size:calc(14px * var(--peg-read-scale,1))!important;line-height:1.68!important}
+
+/* Academy Briefing Deck */
+.peg-academy-sec{padding-top:44px;padding-bottom:56px}
+.peg-academy-sub{font-size:14.5px;color:var(--text2);max-width:660px;line-height:1.65;margin:8px 0 28px}
+.peg-academy-grid{display:grid;grid-template-columns:308px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:920px){.peg-academy-grid{grid-template-columns:1fr}}
+.peg-academy-nav{display:flex;flex-direction:column;gap:8px}
+.peg-academy-item{
+  text-align:left;background:var(--bg1);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;cursor:pointer;font-family:var(--sans);color:var(--text);
+  transition:all var(--dur-fast) ease;box-shadow:var(--sh-card);
+}
+.peg-academy-item:hover{border-color:var(--border3);transform:translateY(-1px)}
+.peg-academy-item.on{
+  border-color:var(--blue);background:linear-gradient(155deg,var(--bg1) 0%,var(--blue-dim) 100%);
+  box-shadow:var(--sh-raise),0 0 0 1px var(--blue);
+}
+.peg-ai-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.peg-ai-code{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+.peg-ai-dur{font-family:var(--mono);font-size:10.5px;color:var(--text3)}
+.peg-ai-title{font-size:13.5px;font-weight:600;line-height:1.35;color:var(--text);margin-bottom:5px}
+.peg-ai-tag{font-size:11px;color:var(--text3)}
+
+.peg-lesson-article{
+  background:var(--bg1);border:1px solid var(--border);border-radius:16px;
+  padding:28px 30px;box-shadow:var(--sh-card);
+}
+@media(max-width:600px){.peg-lesson-article{padding:20px 18px}.peg-rb-prog{width:70px}}
+.peg-lesson-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.peg-lesson-code{
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;background:var(--blue-dim);color:var(--blue);
+}
+.peg-lesson-tag{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.peg-lesson-read{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--text3)}
+.peg-lesson-h3{font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.22;letter-spacing:-.015em;color:var(--text);margin:0 0 18px}
+.peg-lesson-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+@media(max-width:600px){.peg-lesson-metrics{grid-template-columns:1fr}}
+.peg-lesson-metric{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.peg-lesson-metric .v{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--blue);line-height:1.15}
+.peg-lesson-metric .l{font-size:10.5px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+.peg-lesson-takeaway{
+  margin-top:22px;padding:15px 18px;border-radius:11px;
+  background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--blue);
+  --peg-read-base:13.75px;
+}
+.peg-lesson-takeaway .k{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
+.peg-lesson-takeaway .v{color:var(--text);font-weight:500}
+.peg-lesson-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:24px;padding-top:18px;border-top:1px solid var(--border);
+}
+.peg-lesson-pos{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.peg-lesson-disc{
+  margin-top:16px;font-size:11px;line-height:1.55;color:var(--text3);font-family:var(--mono);
+}
+
+/* ── Scoped Institutional Night Mode (built on .peg-dark tokens) ────────── */
+html.peg-reader-page.peg-night{
+  color-scheme:dark;
+  --bg:#091420;--bg1:#0D1926;--bg2:#132434;--bg3:#1A3046;--bg4:#223E55;--bg5:#2A4C66;
+  --border:rgba(255,255,255,0.09);--border2:rgba(255,255,255,0.14);--border3:rgba(255,255,255,0.22);
+  --text:#E8EFF6;--text2:#A9BDD0;--text3:#869BB0;--text4:#677C91;
+  --blue:#3689E6;--blue-lt:#5CA4F5;--blue-dim:rgba(54,137,230,0.16);--blue-glow:rgba(54,137,230,0.24);
+  --teal:#18B2D3;--teal-dim:rgba(24,178,211,0.14);
+  --green:#16C686;--green-dim:rgba(22,198,134,0.14);
+  --amber:#E8A030;--amber-dim:rgba(232,160,48,0.14);
+  --gold:#C8A244;--gold-dim:rgba(200,162,68,0.14);
+  --sh-card:0 2px 10px rgba(0,0,0,0.34),0 10px 26px rgba(0,0,0,0.28);
+  --sh-raise:0 6px 18px rgba(0,0,0,0.42),0 20px 44px rgba(0,0,0,0.38);
+}
+html.peg-reader-page.peg-night body{background:var(--bg)!important;color:var(--text)}
+html.peg-reader-page.peg-night .pub-nav,
+html.peg-reader-page.peg-night .psn .pub-nav{
+  background:rgba(9,20,32,0.92)!important;border-bottom-color:var(--border)!important;
+  box-shadow:0 1px 6px rgba(0,0,0,0.35)!important;
+}
+html.peg-reader-page.peg-night .psn{
+  --psn-bg1:#0D1926;--psn-bg2:#132434;--psn-border:rgba(255,255,255,0.10);
+  --psn-border2:rgba(255,255,255,0.15);--psn-border3:rgba(255,255,255,0.22);
+  --psn-text:#E8EFF6;--psn-text2:#A9BDD0;--psn-text3:#869BB0;--psn-blue:#3689E6;--psn-blue-lt:#5CA4F5;
+}
+html.peg-reader-page.peg-night .nav-drop,
+html.peg-reader-page.peg-night .psn .nav-drop{background:#0D1926!important;border-color:var(--border2)!important}
+html.peg-reader-page.peg-night .mob-drawer,
+html.peg-reader-page.peg-night .psn .mob-drawer{background:linear-gradient(180deg,#0D1926,#091420)!important}
+html.peg-reader-page.peg-night .peg-rb-listen{background:#2164B0;border-color:#2F75C4;color:#fff}
+html.peg-reader-page.peg-night .peg-rb-listen:hover{background:#2B76CA;border-color:#3D88DC}
+html.peg-reader-page.peg-night .peg-listen-wrap.compact .peg-rb-listen{background:var(--bg2);border-color:var(--border2);color:var(--text2)}
+html.peg-reader-page.peg-night .peg-listen-wrap.compact .peg-rb-listen:hover{background:var(--blue-dim);border-color:var(--blue);color:var(--blue-lt)}
+
+/* Network Feed Night Mode overrides for hardcoded light surfaces */
+html.peg-reader-page.peg-night .fd-card{background:var(--bg1)!important;border-color:var(--border)!important;box-shadow:var(--sh-card)!important}
+html.peg-reader-page.peg-night .fd-rail .fd-card{border-top-color:var(--blue)!important}
+html.peg-reader-page.peg-night .fd-pill{background:var(--bg1)!important;border-color:var(--border2)!important;color:var(--text2)!important}
+html.peg-reader-page.peg-night .fd-pill:hover{border-color:var(--blue)!important;color:var(--text)!important;background:var(--bg2)!important}
+html.peg-reader-page.peg-night .fd-pill.on{background:#2164B0!important;border-color:#2F75C4!important;color:#fff!important}
+html.peg-reader-page.peg-night .fd-post-title{color:var(--text)!important}
+html.peg-reader-page.peg-night .fd-type{background:var(--bg3)!important;color:var(--text2)!important;border-color:var(--border2)!important}
+html.peg-reader-page.peg-night .fd-type.event{background:rgba(232,160,48,0.16)!important;color:#F5C469!important;border-color:rgba(232,160,48,0.34)!important}
+html.peg-reader-page.peg-night .fd-type.deal,
+html.peg-reader-page.peg-night .fd-type.offering{background:rgba(22,198,134,0.15)!important;color:#5CE0A8!important;border-color:rgba(22,198,134,0.34)!important}
+html.peg-reader-page.peg-night .fd-type.market_view{background:rgba(54,137,230,0.18)!important;color:#7AB8FF!important;border-color:rgba(54,137,230,0.36)!important}
+html.peg-reader-page.peg-night .fd-share-menu,
+html.peg-reader-page.peg-night .fd-w-menu{background:var(--bg1)!important;border-color:var(--border2)!important;box-shadow:var(--sh-raise)!important}
+html.peg-reader-page.peg-night .fd-as button,
+html.peg-reader-page.peg-night .fd-w>button,
+html.peg-reader-page.peg-night .fd-thumb.add{background:var(--bg2)!important;border-color:var(--border2)!important;color:var(--text)!important}
+html.peg-reader-page.peg-night .fd-as button.on{background:var(--blue-dim)!important;border-color:var(--blue)!important}
+html.peg-reader-page.peg-night #peg-seo-snapshot{background:var(--bg1)!important;border-color:var(--border)!important;color:var(--text)!important}
+
+
+/* ============================================================================
+   DECEMBER 2026 FLAGSHIP ACADEMY & EDUCATION LAYOUT
+   Matches news.html / events.html / feed.html: rounded dark-navy hero with
+   champagne-gold glow, slate canvas, 3px solid #0c2340 top-accent cards,
+   SVG icon tiles, and institutional conversion banner.
+   ============================================================================ */
+.peg-ac-wrap{max-width:1140px;margin:24px auto 72px;padding:0 22px}
+
+.peg-ac-hero{
+  position:relative;overflow:hidden;border-radius:20px;padding:34px 36px;
+  background:linear-gradient(135deg,#081526 0%,#0f294a 56%,#173d6c 100%);
+  color:#ffffff;border:1px solid rgba(197,155,67,0.35);
+  box-shadow:0 18px 46px rgba(8,21,38,0.20);margin-bottom:28px;
+}
+.peg-ac-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(620px 270px at 88% 12%,rgba(230,195,96,0.20),transparent 66%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.028) 0 1px,transparent 1px 46px);
+}
+.peg-ac-hero-grid{
+  position:relative;z-index:1;display:flex;align-items:flex-end;
+  justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.peg-ac-hero-copy{max-width:700px}
+.peg-ac-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:#e6c360;margin-bottom:11px;
+}
+.peg-ac-dot{
+  width:7px;height:7px;border-radius:50%;background:#34d399;
+  box-shadow:0 0 0 3px rgba(52,211,153,0.24);flex:none;
+}
+.peg-ac-h1{
+  font-family:var(--sans);font-weight:700;font-size:clamp(27px,3.7vw,40px);
+  line-height:1.1;letter-spacing:-0.025em;color:#ffffff;margin:0 0 12px;
+}
+.peg-ac-lead{
+  font-size:14.75px;line-height:1.62;color:rgba(226,232,240,0.90);
+  margin:0;max-width:64ch;
+}
+.peg-ac-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.peg-ac-chip{
+  display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.03em;
+  color:#fde68a;background:rgba(255,255,255,0.08);border:1px solid rgba(253,230,138,0.28);
+}
+.peg-ac-hero-acts{
+  position:relative;z-index:1;display:flex;flex-direction:column;
+  align-items:stretch;gap:10px;min-width:225px;
+}
+@media(max-width:780px){
+  .peg-ac-hero{padding:24px 20px}
+  .peg-ac-hero-acts{width:100%;flex-direction:row;flex-wrap:wrap;min-width:0}
+}
+.peg-ac-btn-gold{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:10px;
+  background:linear-gradient(135deg,#d4aa4d 0%,#b88a2d 100%);
+  color:#081526!important;font-family:var(--sans);font-weight:700;font-size:13.5px;
+  text-decoration:none!important;border:0;cursor:pointer;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(0,0,0,0.24);transition:transform .15s ease,filter .15s ease;
+}
+.peg-ac-btn-gold:hover{transform:translateY(-1px);filter:brightness(1.06);color:#081526!important}
+.peg-ac-btn-glass{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:10px;background:rgba(255,255,255,0.10);
+  color:#f8fafc!important;font-family:var(--sans);font-weight:600;font-size:13px;
+  text-decoration:none!important;border:1px solid rgba(255,255,255,0.25);
+  cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease;
+}
+.peg-ac-btn-glass:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.42);color:#ffffff!important}
+
+/* Section Headers & Studio Framing */
+.peg-ac-studio{margin:0 0 36px;scroll-margin-top:80px}
+.peg-ac-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.peg-ac-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:6px;
+}
+.peg-ac-kicker::before{content:"";width:18px;height:2px;background:var(--gold);border-radius:2px}
+.peg-ac-h2{
+  font-family:var(--sans);font-weight:700;font-size:clamp(21px,2.5vw,27px);
+  letter-spacing:-0.02em;color:var(--text);margin:0;line-height:1.2;
+}
+.peg-ac-studio .peg-academy-sub{margin:6px 0 0}
+
+/* Upgrade Lesson Card & Rail to Flagship 3px Navy Top Accent + Navy/Gold Badge */
+.peg-lesson-article{border-top:3px solid #0c2340}
+.peg-lesson-code{background:#0c2340;color:#e6c360;padding:4px 10px}
+.peg-academy-item.on{
+  border-color:#0c2340;
+  box-shadow:0 0 0 1.5px #c99a35,var(--sh-raise);
+}
+.peg-academy-item.on .peg-ai-code{color:#9a701c}
+
+/* Applied Capital Tracks / Pillars 4-Card Grid */
+.peg-ac-pillars-sec{margin:0 0 34px}
+.peg-ac-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1020px){.peg-ac-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.peg-ac-pillars{grid-template-columns:1fr}}
+
+.peg-ac-pcard{
+  display:flex;flex-direction:column;background:var(--bg1);
+  border:1px solid var(--border);border-top:3px solid #0c2340;border-radius:15px;
+  padding:22px 20px 20px;text-decoration:none!important;color:var(--text);
+  box-shadow:var(--sh-card);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.peg-ac-pcard:hover{
+  transform:translateY(-3px);box-shadow:var(--sh-raise);border-color:#0c2340;
+}
+.peg-ac-ptop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.peg-ac-pico{
+  width:40px;height:40px;border-radius:11px;display:inline-flex;align-items:center;
+  justify-content:center;background:var(--bg2);border:1px solid var(--border);color:var(--blue);
+}
+.peg-ac-pnum{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text3);padding:3px 8px;border-radius:999px;
+  background:var(--bg2);border:1px solid var(--border);
+}
+.peg-ac-ptitle{
+  font-family:var(--sans);font-size:15.5px;font-weight:700;letter-spacing:-0.015em;
+  color:var(--text);margin:0 0 8px;line-height:1.3;
+}
+.peg-ac-pdesc{font-size:13px;line-height:1.6;color:var(--text2);margin:0 0 16px;flex:1}
+.peg-ac-plink{
+  font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--blue);
+  display:inline-flex;align-items:center;gap:4px;margin-top:auto;
+}
+.peg-ac-pcard:hover .peg-ac-plink{text-decoration:underline}
+
+/* Flagship Dark-Navy Conversion Banner */
+.peg-ac-cta{
+  position:relative;overflow:hidden;border-radius:18px;padding:30px 34px;
+  background:linear-gradient(135deg,#081526 0%,#0f294a 58%,#173d6c 100%);
+  border:1px solid rgba(197,155,67,0.34);box-shadow:0 16px 40px rgba(8,21,38,0.16);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-bottom:18px;color:#ffffff;
+}
+.peg-ac-cta::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 220px at 90% 15%,rgba(230,195,96,0.17),transparent 68%);
+}
+.peg-ac-cta-copy{position:relative;z-index:1;max-width:650px}
+.peg-ac-cta-h2{
+  font-family:var(--sans);font-weight:700;font-size:clamp(21px,2.6vw,28px);
+  letter-spacing:-0.02em;color:#ffffff;margin:0 0 8px;line-height:1.2;
+}
+.peg-ac-cta-p{font-size:14px;line-height:1.6;color:rgba(226,232,240,0.88);margin:0}
+@media(max-width:780px){.peg-ac-cta{padding:24px 20px}}
+
+/* Institutional Compliance Notice Card */
+.peg-ac-compliance{
+  background:var(--bg1);border:1px solid var(--border);border-radius:12px;
+  padding:15px 18px;font-size:11.5px;line-height:1.62;color:var(--text3);
+}
+.peg-ac-compliance strong{color:var(--text2);font-weight:600}
+.peg-ac-compliance a{color:var(--blue);font-weight:600;text-decoration:underline}
+
+/* Night Mode Harmonization for Flagship Academy Elements */
+html.peg-reader-page body{overflow-x:clip}
+html.peg-reader-page.peg-night .peg-lesson-article,
+html.peg-reader-page.peg-night .peg-ac-pcard{border-top-color:var(--blue)}
+html.peg-reader-page.peg-night .peg-ac-pcard:hover{border-color:var(--blue)}
+html.peg-reader-page.peg-night .peg-lesson-code{background:rgba(230,195,96,0.14);color:#f3d27a;border:1px solid rgba(230,195,96,0.32)}
+html.peg-reader-page.peg-night .peg-academy-item.on{border-color:#c8a244;box-shadow:0 0 0 1px rgba(200,162,68,0.55),var(--sh-raise)}
+html.peg-reader-page.peg-night .peg-academy-item.on .peg-ai-code{color:#f3d27a}
